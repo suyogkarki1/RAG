@@ -1,0 +1,71 @@
+{
+  "university": {
+    "name": "Westcliff University",
+    "location": "California, USA",
+    "departments": [
+      {
+        "department_name": "Computer Science",
+        "description": "This department focuses on programming, software development, artificial intelligence, and database management. Students learn practical programming skills and develop software applications.",
+        "students": [
+          {
+            "student_id": 101,
+            "name": "Ram Sharma",
+            "contact": {
+              "email": "ram@example.com",
+              "city": "Kathmandu"
+            },
+            "skills": [
+              "Python",
+              "SQL",
+              "Pandas"
+            ],
+            "career": {
+              "goal": "Machine Learning Engineer",
+              "description": "Ram wants to develop intelligent applications using machine learning, deep learning, and artificial intelligence."
+            }
+          },
+          {
+            "student_id": 102,
+            "name": "Sita Thapa",
+            "contact": {
+              "email": "sita@example.com",
+              "city": "Pokhara"
+            },
+            "skills": [
+              "Java",
+              "Python",
+              "Data Analysis"
+            ],
+            "career": {
+              "goal": "Data Scientist",
+              "description": "Sita enjoys analyzing large datasets, discovering patterns, and creating visualizations to support business decisions."
+            }
+          }
+        ]
+      },
+      {
+        "department_name": "Information Technology",
+        "description": "This department teaches networking, cybersecurity, cloud computing, and IT infrastructure. Students gain practical experience managing computer systems and networks.",
+        "students": [
+          {
+            "student_id": 103,
+            "name": "John Smith",
+            "contact": {
+              "email": "john@example.com",
+              "city": "California"
+            },
+            "skills": [
+              "Networking",
+              "Linux",
+              "Cybersecurity"
+            ],
+            "career": {
+              "goal": "Network Engineer",
+              "description": "John wants to specialize in network infrastructure, cybersecurity, and enterprise network management."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
