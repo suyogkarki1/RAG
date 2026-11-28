@@ -15,3 +15,9 @@ pandas
 numpy
 jq
 psycopg2-binary
+matplotlib
+transformers
+#embedding
+langchain-huggingface
+sentence-transformers
+Transformers
