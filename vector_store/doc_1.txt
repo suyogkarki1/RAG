@@ -1,0 +1,14 @@
+
+    Large Language Models (LLM)
+
+    A Large Language Model (LLM) is an Artificial Intelligence model
+    trained on a huge amount of text data to understand and generate
+    human language. LLMs can answer questions, generate text,
+    summarize documents, translate languages, and write code.
+
+    LLMs use deep learning techniques and transformer architecture
+    to understand relationships between words and sentences.
+    They are trained using large datasets and learn patterns
+    from the training data to generate meaningful responses.
+    Examples of LLMs include GPT, Llama, Gemini, and Claude.
+    

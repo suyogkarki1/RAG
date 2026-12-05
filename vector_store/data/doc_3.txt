@@ -1,0 +1,24 @@
+
+    Transformer Architecture and Attention Mechanism
+
+    Transformer is a deep learning architecture widely used in
+    Natural Language Processing and Large Language Models.
+    It was introduced in the research paper "Attention Is All You Need"
+    in 2017.
+
+    Transformers use an attention mechanism to understand the
+    relationships between different words in a sentence.
+    Unlike traditional sequential models, transformers can process
+    multiple words at the same time.
+
+    The Self-Attention mechanism allows the model to identify
+    which words are important when understanding a particular word.
+    For example, in a sentence, the meaning of one word may depend
+    on other words located far away in the same sentence.
+
+    Transformers use Query, Key, and Value vectors to calculate
+    attention scores. These scores help the model decide how much
+    attention should be given to each word.
+    This mechanism helps transformers understand context and
+    relationships between words more effectively.
+    

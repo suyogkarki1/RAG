@@ -21,3 +21,7 @@ transformers
 langchain-huggingface
 sentence-transformers
 Transformers
+langchain-ollama
+
+langchain-classic
+dotenv

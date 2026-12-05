@@ -1,6 +1,8 @@
-# RAG — Data Ingestion & Parsing
+# RAG — Retrieval-Augmented Generation with LangChain
 
-A hands-on project exploring the **data ingestion layer of a Retrieval-Augmented Generation (RAG) pipeline** using [LangChain](https://python.langchain.com/). It shows how to load, parse, and chunk data from many source formats into LangChain `Document` objects, ready for embedding and storage in a vector database.
+A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), and answering questions with an LLM over the retrieved context.
+
+![RAG Architecture](rag_architecture.png)
 
 ## Features
 
@@ -11,6 +13,11 @@ A hands-on project exploring the **data ingestion layer of a Retrieval-Augmented
 - Parse JSON files, including nested structures, with `jq`
 - Extract content from SQLite and PostgreSQL databases
 - Text-splitting strategies (character, recursive, token-based) for chunking
+- Generate embeddings with Hugging Face Sentence-Transformers (`all-MiniLM-L6-v2`)
+- Measure similarity between embeddings (cosine similarity) and run semantic search
+- Build persistent vector stores with **ChromaDB** and **FAISS**
+- Similarity search, search with scores, and metadata filtering
+- End-to-end RAG chain: retriever + prompt template + LLM (Groq / Ollama)
 
 ## Project Structure
 
@@ -25,6 +32,17 @@ RAG/
 │   ├── 5-data_parsing_json.ipynb          # JSON parsing
 │   ├── 6-data_parsing_database.ipynb      # SQL database extraction
 │   └── data/data/                         # Sample data (txt, docx, csv, pdf, json, sqlite)
+├── VectorEmbeddingAndDatabase/
+│   ├── 0-emdedding.ipynb                  # Embedding basics and similarity measurement
+│   ├── 1-creating_emdedding.ipynb         # Creating embeddings with Hugging Face models
+│   └── 2-semanticsearchembedding.ipynb    # Semantic search over embeddings
+├── vector_store/
+│   ├── 1-chromadb.ipynb                   # ChromaDB vector store + full RAG chain with an LLM
+│   ├── 2-Faiss.ipynb                      # FAISS vector store, scored & filtered search
+│   ├── data/                              # Sample documents used for indexing
+│   ├── chroma_db/                         # Persisted ChromaDB index
+│   └── faiss_index/                       # Persisted FAISS index
+├── rag_architecture.png                   # RAG pipeline diagram
 ├── src/rag/                               # Package source
 ├── pyproject.toml
 ├── requirements.txt
@@ -34,9 +52,10 @@ RAG/
 ## Tech Stack
 
 - **Python** 3.14+
-- **LangChain** (core, community, text-splitters, OpenAI, Groq)
+- **LangChain** (core, community, classic, text-splitters, Hugging Face, OpenAI, Groq, Ollama)
 - **Vector stores:** ChromaDB, FAISS
-- **Embeddings:** Sentence-Transformers, OpenAI
+- **Embeddings:** Sentence-Transformers / Hugging Face (`all-MiniLM-L6-v2`), OpenAI
+- **LLMs:** Groq (`openai/gpt-oss-120b`), Ollama (local)
 - **Parsing:** pypdf, python-docx, docx2txt, unstructured, pandas, jq
 - **Databases:** SQLite, PostgreSQL (psycopg2)
 
@@ -76,14 +95,22 @@ GROQ_API_KEY=your_groq_api_key
 
 ### 4. Run the notebooks
 
-Open the notebooks in `data_ingestion/` with Jupyter or VS Code and run them in order.
+Open the notebooks with Jupyter or VS Code and run them in this order:
+
+1. `data_ingestion/` — loading, parsing, and chunking data
+2. `VectorEmbeddingAndDatabase/` — embeddings and semantic search
+3. `vector_store/` — ChromaDB and FAISS vector stores and the RAG chain
+
+For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model locally first.
 
 ## Roadmap
 
 - [x] Data ingestion and parsing for multiple formats
-- [ ] Embedding generation
-- [ ] Vector store indexing (ChromaDB / FAISS)
-- [ ] Retrieval and LLM-powered question answering
+- [x] Embedding generation
+- [x] Vector store indexing (ChromaDB / FAISS)
+- [x] Retrieval and LLM-powered question answering
+- [ ] Advanced retrieval (hybrid search, re-ranking)
+- [ ] Packaged application / API in `src/rag`
 
 ## License
 
