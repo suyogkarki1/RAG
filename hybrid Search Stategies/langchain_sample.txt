@@ -1,0 +1,50 @@
+LangChain is a flexible framework designed for developing applications powered by large language models (LLMs). It provides tools and abstractions to work with LLMs more effectively and includes components for prompt management, chains, memory, and agents.
+LangChain integrates with many third-party services such as OpenAI, Hugging Face, and Cohere. This enables developers to experiment with different models and optimize performance for specific use cases like summarization, question answering, or translation.
+Retrieval-Augmented Generation (RAG) is a powerful technique where external knowledge is retrieved and passed into the prompt to ground LLM responses. LangChain makes it easy to implement RAG using vector databases like FAISS, Chroma, and Pinecone.
+BM25 is a traditional sparse retrieval method that scores documents based on keyword matching. Although fast, it often struggles with synonyms and semantic similarity.
+Dense retrieval uses embeddings to match query and documents in a vector space. This allows capturing semantic meaning, making it useful for fuzzy or natural language queries.
+LangChain supports hybrid retrieval by combining BM25 and dense similarity scores. This approach improves both precision and recall in document search.
+FAISS is a popular library used for fast approximate nearest neighbor search in high-dimensional spaces. It supports both flat and compressed indexes, which makes it scalable for large document stores.
+Agents in LangChain are chains that use LLMs to decide which tools to use and in what order. This makes them suitable for multi-step tasks like question answering with search and code execution.
+LangChain supports tool integration including web search, calculators, and APIs, allowing LLMs to interact with external systems and respond more accurately to dynamic queries.
+Memory in LangChain enables context retention across multiple steps in a conversation or task, making the application more coherent and stateful.
+TF-IDF is a classic keyword-weighting technique that scores a word higher when it appears often in one document but rarely across the rest of the collection. It forms the basis for many sparse retrieval methods.
+Chunking splits long documents into smaller pieces before indexing. Good chunk boundaries keep related sentences together, which improves the quality of retrieved context.
+Semantic chunking groups neighboring sentences based on embedding similarity. A new chunk starts when the similarity between sentences drops below a chosen threshold.
+Embedding models such as all-MiniLM-L6-v2 convert text into numeric vectors. Sentences with similar meaning end up close together in the vector space.
+Reranking is a second-stage step that reorders retrieved documents using a more precise model. It improves the relevance of the final context passed to the LLM.
+Maximal Marginal Relevance (MMR) balances relevance and diversity when selecting documents. It reduces duplicate or overlapping chunks in the retrieved results.
+LangChain Expression Language (LCEL) lets developers compose prompts, retrievers, models, and output parsers into a single pipeline using the pipe operator. It supports streaming, batching, and async execution.
+LangGraph is a library for building stateful, multi-step agent workflows as graphs. Nodes represent steps, and edges define how control moves between them.
+LangSmith is a platform for tracing, debugging, and evaluating LLM applications. It records every step of a chain so developers can inspect inputs, outputs, and latency.
+Pinecone is a managed vector database designed for low-latency semantic search at scale. It stores embeddings along with metadata that can be used for filtering.
+Prompt templates define reusable instructions with placeholders for variables such as context and question. A strict template can instruct the model to answer only from the retrieved documents.
+Evaluating a RAG system means checking both retrieval quality and answer quality. Common metrics include recall at k, answer faithfulness, and relevance to the question.
+Vector stores such as Chroma and FAISS keep embeddings in an index so that similar chunks can be found quickly. They usually support adding new documents without rebuilding the whole index.
+Cosine similarity measures the angle between two vectors. A score close to 1 means the texts are very similar in meaning, while a score near 0 means they are unrelated.
+An ensemble retriever combines results from several retrievers, such as BM25 and a FAISS retriever. Each retriever gets a weight, and the final ranking merges their scores.
+Reciprocal Rank Fusion is a simple method for merging ranked lists. Documents that appear near the top of several lists receive the highest combined score.
+Query rewriting uses an LLM to rephrase a vague or short question before retrieval. A clearer query often retrieves better chunks and reduces missed answers.
+Multi-query retrieval generates several versions of the same question and retrieves documents for each one. The results are merged, which helps when a single phrasing misses relevant text.
+Metadata filtering narrows a search to documents with specific properties, such as source, date, or topic. It keeps unrelated documents out of the retrieved context.
+Chunk overlap repeats a few sentences between neighboring chunks. This prevents important information from being cut in half at a chunk boundary.
+Hallucination happens when an LLM states information that is not supported by its context or by facts. Grounding answers in retrieved documents and using strict prompts reduces this problem.
+Temperature controls how random a model's output is. A value near 0 gives stable, focused answers, while higher values produce more varied and creative text.
+Multimodal RAG extends retrieval beyond text to images, tables, and charts. Images can be embedded or described by a vision model so they can be searched like text.
+Conversational RAG keeps chat history so follow-up questions such as "what about its price?" can be understood. The history is used to rewrite the follow-up into a standalone question before retrieval.
+Document loaders read data from files and sources such as PDFs, text files, web pages, and databases. Each loader returns Document objects that hold the text and its metadata.
+The recursive character text splitter breaks text using a list of separators, starting with paragraphs, then lines, then words. It is a common default for chunking when semantic chunking is not needed.
+The context window is the maximum amount of text a model can read at once. Retrieved chunks, the question, and the instructions must all fit inside it.
+The parent document retriever searches small chunks for accuracy but returns the larger parent section they came from. This gives the LLM more surrounding context than a tiny chunk alone.
+Contextual compression trims retrieved documents so that only the parts relevant to the question are passed on. It saves tokens and removes noise from the prompt.
+A self-query retriever lets an LLM turn a natural language question into both a semantic search and a metadata filter. For example, it can convert "papers from 2023 about RAG" into a topic search plus a year filter.
+HyDE, short for Hypothetical Document Embeddings, asks an LLM to write a fake answer first and then searches using that answer. The imagined answer is often closer to real documents than the short question is.
+A cross-encoder reranker reads the query and a document together and outputs a relevance score. It is slower than embedding search but more accurate, so it is used on a small set of candidates.
+Output parsers convert the raw text from a model into a usable format such as a string, a list, or structured JSON. StrOutputParser is the simplest and returns plain text.
+Streaming sends the model's answer token by token as it is generated. This makes chat applications feel faster because users can start reading immediately.
+Few-shot prompting includes a handful of example questions and answers inside the prompt. The examples show the model the expected format and style of the response.
+Caching stores the results of earlier model calls or embeddings so repeated requests do not need to be recomputed. It reduces both cost and response time.
+Fine-tuning changes a model's weights using extra training data, while RAG leaves the model unchanged and supplies knowledge at query time. RAG is usually cheaper and easier to update when documents change.
+Agentic RAG lets an agent decide when to retrieve, which source to search, and whether the retrieved results are good enough. If the first search fails, the agent can rewrite the query and try again.
+GraphRAG builds a knowledge graph of entities and relationships from documents and uses it during retrieval. It helps answer questions that need connections across several documents.
+Guardrails check inputs and outputs of an LLM application for unsafe content, off-topic questions, or leaked private data. They add a layer of control around the model in production systems.
