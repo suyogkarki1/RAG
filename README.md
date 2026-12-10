@@ -1,6 +1,6 @@
 # RAG — Retrieval-Augmented Generation with LangChain
 
-A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), and answering questions with an LLM over the retrieved context.
+A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), advanced chunking, hybrid search and re-ranking, query enhancement, and answering questions with an LLM over the retrieved context.
 
 ![RAG Architecture](rag_architecture.png)
 
@@ -17,9 +17,13 @@ A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** 
 - Measure similarity between embeddings (cosine similarity) and run semantic search
 - Build persistent vector stores with **ChromaDB** and **FAISS**, plus LangChain's `InMemoryVectorStore`
 - Turn a vector store into a retriever
-- **Semantic chunking**: split text at sentence boundaries where embedding similarity drops
+- **Semantic chunking**: split text at sentence boundaries where embedding similarity drops — a custom threshold-based chunker and LangChain's `SemanticChunker`, both wired into a RAG chain
 - Similarity search, search with scores, and metadata filtering
 - End-to-end RAG chain: retriever + prompt template + LLM (Groq / Ollama)
+- **Hybrid search**: combine dense (FAISS) and sparse (BM25) retrievers with `EnsembleRetriever`
+- **Re-ranking**: use an LLM to re-order retrieved documents by relevance
+- **MMR (Maximal Marginal Relevance)** retrieval for relevant yet diverse results
+- **Query expansion**: rewrite the user's query with an LLM (synonyms, technical terms) before retrieval
 
 ## Project Structure
 
@@ -46,8 +50,17 @@ RAG/
 │   ├── chroma_db/                         # Persisted ChromaDB index
 │   └── faiss_index/                       # Persisted FAISS index
 ├── advancedchunking/
-│   ├── 1-semantic_chunking.ipynb          # Semantic chunking with sentence embeddings
+│   ├── 1-semantic_chunking.ipynb          # Custom threshold semantic chunker + RAG chain
+│   ├── 2-semantic_chunking_langchain.ipynb # LangChain SemanticChunker + FAISS + RAG chain
 │   └── langchain_intro.txt                # Sample text for chunking
+├── hybrid Search Stategies/
+│   ├── 1- dense_Sparse.ipynb              # Hybrid retriever (FAISS + BM25) and RAG pipeline
+│   ├── 2- Reranking.ipynb                 # LLM-based re-ranking of retrieved documents
+│   ├── 3-MMR.ipynb                        # Maximal Marginal Relevance retrieval
+│   └── *.txt                              # Sample datasets
+├── Query Enhancement/
+│   ├── 1-Query_expansion.ipynb            # LLM query expansion before retrieval
+│   └── langchain_crewai_dataset.txt       # Sample dataset
 ├── rag_architecture.png                   # RAG pipeline diagram
 ├── src/rag/                               # Package source
 ├── pyproject.toml
@@ -58,10 +71,11 @@ RAG/
 ## Tech Stack
 
 - **Python** 3.14+
-- **LangChain** (core, community, classic, text-splitters, Hugging Face, OpenAI, Groq, Ollama)
+- **LangChain** (core, community, classic, experimental, text-splitters, Hugging Face, OpenAI, Groq, Ollama)
 - **Vector stores:** ChromaDB, FAISS, LangChain InMemoryVectorStore
+- **Retrieval:** BM25 (`rank_bm25`), EnsembleRetriever, MMR
 - **Embeddings:** Sentence-Transformers / Hugging Face (`all-MiniLM-L6-v2`), OpenAI
-- **LLMs:** Groq (`openai/gpt-oss-120b`), Ollama (local)
+- **LLMs:** Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`), Ollama (local)
 - **Parsing:** pypdf, python-docx, docx2txt, unstructured, pandas, jq
 - **Databases:** SQLite, PostgreSQL (psycopg2)
 
@@ -107,6 +121,8 @@ Open the notebooks with Jupyter or VS Code and run them in this order:
 2. `VectorEmbeddingAndDatabase/` — embeddings and semantic search
 3. `vector_store/` — ChromaDB, FAISS, and in-memory vector stores and the RAG chain
 4. `advancedchunking/` — semantic chunking
+5. `hybrid Search Stategies/` — hybrid search, re-ranking, and MMR
+6. `Query Enhancement/` — query expansion
 
 For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model locally first.
 
@@ -117,7 +133,8 @@ For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model 
 - [x] Vector store indexing (ChromaDB / FAISS)
 - [x] Retrieval and LLM-powered question answering
 - [x] Semantic chunking
-- [ ] Advanced retrieval (hybrid search, re-ranking)
+- [x] Advanced retrieval (hybrid search, re-ranking, MMR)
+- [x] Query enhancement (query expansion)
 - [ ] Packaged application / API in `src/rag`
 
 ## License
