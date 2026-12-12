@@ -28,3 +28,5 @@ dotenv
 
 langchain-experimental
 rank_bm25
+
+wikipedia
