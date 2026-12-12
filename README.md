@@ -1,6 +1,6 @@
 # RAG — Retrieval-Augmented Generation with LangChain
 
-A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), advanced chunking, hybrid search and re-ranking, query enhancement, and answering questions with an LLM over the retrieved context.
+A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), advanced chunking, hybrid search and re-ranking, query enhancement (expansion, decomposition, HyDE), and answering questions with an LLM over the retrieved context.
 
 ![RAG Architecture](rag_architecture.png)
 
@@ -24,6 +24,9 @@ A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** 
 - **Re-ranking**: use an LLM to re-order retrieved documents by relevance
 - **MMR (Maximal Marginal Relevance)** retrieval for relevant yet diverse results
 - **Query expansion**: rewrite the user's query with an LLM (synonyms, technical terms) before retrieval
+- **Query decomposition**: break a complex question into smaller sub-questions, retrieve for each, and combine the answers
+- **HyDE (Hypothetical Document Embeddings)**: have an LLM write a hypothetical answer and retrieve with its embedding, both manually and with LangChain's `HypotheticalDocumentEmbedder`
+- Load Wikipedia articles with `WikipediaLoader`
 
 ## Project Structure
 
@@ -60,7 +63,10 @@ RAG/
 │   └── *.txt                              # Sample datasets
 ├── Query Enhancement/
 │   ├── 1-Query_expansion.ipynb            # LLM query expansion before retrieval
-│   └── langchain_crewai_dataset.txt       # Sample dataset
+│   ├── 2- Query Decomposition.ipynb       # Split complex queries into sub-questions + RAG
+│   ├── 3- HyDE.ipynb                      # Hypothetical Document Embeddings (manual + LangChain)
+│   ├── langchain_crewai_dataset.txt       # Sample dataset
+│   └── output/                            # Persisted Chroma stores for HyDE
 ├── rag_architecture.png                   # RAG pipeline diagram
 ├── src/rag/                               # Package source
 ├── pyproject.toml
@@ -73,10 +79,10 @@ RAG/
 - **Python** 3.14+
 - **LangChain** (core, community, classic, experimental, text-splitters, Hugging Face, OpenAI, Groq, Ollama)
 - **Vector stores:** ChromaDB, FAISS, LangChain InMemoryVectorStore
-- **Retrieval:** BM25 (`rank_bm25`), EnsembleRetriever, MMR
+- **Retrieval:** BM25 (`rank_bm25`), EnsembleRetriever, MMR, HyDE
 - **Embeddings:** Sentence-Transformers / Hugging Face (`all-MiniLM-L6-v2`), OpenAI
 - **LLMs:** Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`), Ollama (local)
-- **Parsing:** pypdf, python-docx, docx2txt, unstructured, pandas, jq
+- **Parsing:** pypdf, python-docx, docx2txt, unstructured, pandas, jq, wikipedia
 - **Databases:** SQLite, PostgreSQL (psycopg2)
 
 ## Getting Started
@@ -122,7 +128,7 @@ Open the notebooks with Jupyter or VS Code and run them in this order:
 3. `vector_store/` — ChromaDB, FAISS, and in-memory vector stores and the RAG chain
 4. `advancedchunking/` — semantic chunking
 5. `hybrid Search Stategies/` — hybrid search, re-ranking, and MMR
-6. `Query Enhancement/` — query expansion
+6. `Query Enhancement/` — query expansion, query decomposition, and HyDE
 
 For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model locally first.
 
@@ -134,7 +140,7 @@ For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model 
 - [x] Retrieval and LLM-powered question answering
 - [x] Semantic chunking
 - [x] Advanced retrieval (hybrid search, re-ranking, MMR)
-- [x] Query enhancement (query expansion)
+- [x] Query enhancement (query expansion, query decomposition, HyDE)
 - [ ] Packaged application / API in `src/rag`
 
 ## License
