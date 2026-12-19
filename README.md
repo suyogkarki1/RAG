@@ -27,6 +27,7 @@ A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** 
 - **Query decomposition**: break a complex question into smaller sub-questions, retrieve for each, and combine the answers
 - **HyDE (Hypothetical Document Embeddings)**: have an LLM write a hypothetical answer and retrieve with its embedding, both manually and with LangChain's `HypotheticalDocumentEmbedder`
 - Load Wikipedia articles with `WikipediaLoader`
+- **Updated LangChain (v1) fundamentals**: model integration, tools, messages, structured output, and middleware
 
 ## Project Structure
 
@@ -67,6 +68,12 @@ RAG/
 │   ├── 3- HyDE.ipynb                      # Hypothetical Document Embeddings (manual + LangChain)
 │   ├── langchain_crewai_dataset.txt       # Sample dataset
 │   └── output/                            # Persisted Chroma stores for HyDE
+├── updated LangChain/
+│   ├── 1-model_integration.ipynb          # Initializing and calling chat models
+│   ├── 2-tools.ipynb                      # Defining and using tools
+│   ├── 3-messages.ipynb                   # Message types and conversation handling
+│   ├── 4-Structued_output.ipynb           # Structured output from models
+│   └── 5-middleware.ipynb                 # Agent middleware
 ├── rag_architecture.png                   # RAG pipeline diagram
 ├── src/rag/                               # Package source
 ├── pyproject.toml
@@ -129,6 +136,7 @@ Open the notebooks with Jupyter or VS Code and run them in this order:
 4. `advancedchunking/` — semantic chunking
 5. `hybrid Search Stategies/` — hybrid search, re-ranking, and MMR
 6. `Query Enhancement/` — query expansion, query decomposition, and HyDE
+7. `updated LangChain/` — model integration, tools, messages, structured output, and middleware
 
 For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model locally first.
 
@@ -141,6 +149,7 @@ For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model 
 - [x] Semantic chunking
 - [x] Advanced retrieval (hybrid search, re-ranking, MMR)
 - [x] Query enhancement (query expansion, query decomposition, HyDE)
+- [x] Updated LangChain fundamentals (models, tools, messages, structured output, middleware)
 - [ ] Packaged application / API in `src/rag`
 
 ## License
