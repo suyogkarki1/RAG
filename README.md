@@ -1,4 +1,4 @@
-# RAG — Retrieval-Augmented Generation with LangChain
+# RAG, LangChain & LangGraph
 
 A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** step by step using [LangChain](https://python.langchain.com/): loading and parsing data from many formats, generating embeddings, storing them in vector databases (ChromaDB and FAISS), advanced chunking, hybrid search and re-ranking, query enhancement (expansion, decomposition, HyDE), and answering questions with an LLM over the retrieved context.
 
@@ -28,6 +28,7 @@ A hands-on project building a **Retrieval-Augmented Generation (RAG) pipeline** 
 - **HyDE (Hypothetical Document Embeddings)**: have an LLM write a hypothetical answer and retrieve with its embedding, both manually and with LangChain's `HypotheticalDocumentEmbedder`
 - Load Wikipedia articles with `WikipediaLoader`
 - **Updated LangChain (v1) fundamentals**: model integration, tools, messages, structured output, and middleware
+- **LangGraph basics**: state, nodes, edges, conditional edges, and a Groq-powered chatbot graph
 
 ## Project Structure
 
@@ -74,10 +75,16 @@ RAG/
 │   ├── 3-messages.ipynb                   # Message types and conversation handling
 │   ├── 4-Structued_output.ipynb           # Structured output from models
 │   └── 5-middleware.ipynb                 # Agent middleware
+├── langgraph/
+│   ├── 1-langgraph basic/
+│   │   ├── 1- simplegraph.ipynb           # State, nodes, edges, conditional routing
+│   │   └── 2-chatbott.ipynb               # Chatbot graph with add_messages + Groq
+│   └── 2- langgraph pro/                  # Advanced topics (coming soon)
 ├── rag_architecture.png                   # RAG pipeline diagram
-├── src/rag/                               # Package source
+├── src/                                   # Package source (rag, langchain_updated)
 ├── pyproject.toml
 ├── requirements.txt
+├── requirement.txt                        # Minimal deps for the LangChain/LangGraph notebooks
 └── uv.lock
 ```
 
@@ -86,6 +93,7 @@ RAG/
 - **Python** 3.14+
 - **LangChain** (core, community, classic, experimental, text-splitters, Hugging Face, OpenAI, Groq, Ollama)
 - **Vector stores:** ChromaDB, FAISS, LangChain InMemoryVectorStore
+- **Orchestration:** LangGraph
 - **Retrieval:** BM25 (`rank_bm25`), EnsembleRetriever, MMR, HyDE
 - **Embeddings:** Sentence-Transformers / Hugging Face (`all-MiniLM-L6-v2`), OpenAI
 - **LLMs:** Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`), Ollama (local)
@@ -137,6 +145,7 @@ Open the notebooks with Jupyter or VS Code and run them in this order:
 5. `hybrid Search Stategies/` — hybrid search, re-ranking, and MMR
 6. `Query Enhancement/` — query expansion, query decomposition, and HyDE
 7. `updated LangChain/` — model integration, tools, messages, structured output, and middleware
+8. `langgraph/` — simple graph, then the chatbot
 
 For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model locally first.
 
@@ -150,6 +159,8 @@ For the Ollama examples, install [Ollama](https://ollama.com/) and pull a model 
 - [x] Advanced retrieval (hybrid search, re-ranking, MMR)
 - [x] Query enhancement (query expansion, query decomposition, HyDE)
 - [x] Updated LangChain fundamentals (models, tools, messages, structured output, middleware)
+- [x] LangGraph basics (state, nodes, conditional edges, chatbot)
+- [ ] LangGraph advanced (tools, memory, human-in-the-loop, agents)
 - [ ] Packaged application / API in `src/rag`
 
 ## License
