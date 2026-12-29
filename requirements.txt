@@ -30,3 +30,13 @@ langchain-experimental
 rank_bm25
 
 wikipedia
+langchain
+langchain_community
+langchain_openai
+langchain_groq
+python-dotenv
+langchain-google-genai
+langgraph
+python-dotenv
+arxiv<3
+wikipedia
