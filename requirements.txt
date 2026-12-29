@@ -22,7 +22,6 @@ langchain-huggingface
 langchain-ollama
 
 langchain-classic
-dotenv
 
 langchain-experimental
 rank_bm25
